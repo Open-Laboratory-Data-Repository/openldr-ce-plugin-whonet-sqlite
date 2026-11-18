@@ -1,0 +1,22 @@
+[package]
+name = "whonet-sqlite"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Lets OpenLDR CE read a WHONET SQLite file into FHIR R4"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The plugin SDK lives in OpenLDR CE's public repository. Pinned to one commit, so a build here does
+# not change when CE changes.
+openldr-plugin-sdk = { git = "https://github.com/Open-Laboratory-Data-Repository/openldr", rev = "2816ed878a487e20c1f8022886d42a15ce59a0ed" }
+extism-pdk = "1"
+serde_json = "1"
+rusqlite = { version = "0.31", features = ["bundled", "serialize"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
